@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VidScript Studio - Generador de Scripts para Videos</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-400: rgba(230, 129, 97, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            --color-slate-500-rgb: 98, 108, 113;
+
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-primary-active: var(--color-teal-700);
+            --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-btn-primary-text: var(--color-cream-50);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+
+            --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-size-sm: 12px;
+            --font-size-base: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+            --font-size-4xl: 30px;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 550;
+            --font-weight-bold: 600;
+
+            --space-4: 4px;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+
+            --radius-sm: 6px;
+            --radius-base: 8px;
+            --radius-md: 10px;
+            --radius-lg: 12px;
+
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-gray-400-rgb: 119, 124, 124;
+                --color-teal-300-rgb: 50, 184, 198;
+                --color-gray-300-rgb: 167, 169, 169;
+                --color-gray-200-rgb: 245, 245, 245;
+
+                --color-background: var(--color-charcoal-700);
+                --color-surface: var(--color-charcoal-800);
+                --color-text: var(--color-gray-200);
+                --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+                --color-primary: var(--color-teal-300);
+                --color-primary-hover: var(--color-teal-400);
+                --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+                --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+                --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+                --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+                --color-btn-primary-text: var(--color-slate-900);
+                --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-24);
+        }
+
+        header {
+            background-color: var(--color-surface);
+            border-bottom: 1px solid var(--color-card-border);
+            padding: var(--space-20) 0;
+            margin-bottom: var(--space-32);
+        }
+
+        header h1 {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            gap: var(--space-12);
+        }
+
+        .subtitle {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-base);
+            margin-top: var(--space-8);
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-24);
+            margin-bottom: var(--space-32);
+        }
+
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--color-surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-card-border);
+            box-shadow: var(--shadow-sm);
+            padding: var(--space-24);
+        }
+
+        .card h2 {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-16);
+            color: var(--color-text);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-16);
+        }
+
+        label {
+            display: block;
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            margin-bottom: var(--space-8);
+            color: var(--color-text);
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: var(--space-12);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-base);
+            font-family: var(--font-family-base);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            transition: border-color 0.2s ease;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px var(--color-focus-ring);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-12) var(--space-24);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            gap: var(--space-8);
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: var(--color-btn-primary-text);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-hover);
+        }
+
+        .btn-primary:active {
+            background: var(--color-primary-active);
+        }
+
+        .btn-secondary {
+            background: var(--color-secondary);
+            color: var(--color-text);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-secondary-hover);
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .output-section {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            margin-top: var(--space-24);
+        }
+
+        .output-section h2 {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-16);
+            color: var(--color-text);
+        }
+
+        .script-output {
+            background-color: var(--color-background);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            padding: var(--space-20);
+            font-size: var(--font-size-base);
+            line-height: 1.8;
+            white-space: pre-wrap;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--space-32);
+            color: var(--color-text-secondary);
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: var(--space-16);
+            opacity: 0.5;
+        }
+
+        .button-group {
+            display: flex;
+            gap: var(--space-12);
+            margin-top: var(--space-16);
+        }
+
+        .script-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-12);
+            margin-top: var(--space-16);
+        }
+
+        .script-item {
+            background-color: var(--color-background);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            padding: var(--space-16);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .script-item:hover {
+            border-color: var(--color-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .script-item-title {
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text);
+            margin-bottom: var(--space-4);
+        }
+
+        .script-item-meta {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            display: flex;
+            gap: var(--space-16);
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: var(--space-8);
+            margin-bottom: var(--space-16);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .tab-btn {
+            padding: var(--space-12) var(--space-20);
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--color-text);
+        }
+
+        .tab-btn.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--space-16);
+            margin-bottom: var(--space-24);
+        }
+
+        .stat-card {
+            background-color: var(--color-background);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            padding: var(--space-16);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary);
+            margin-bottom: var(--space-4);
+        }
+
+        .stat-label {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--color-btn-primary-text);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: var(--space-24);
+            right: var(--space-24);
+            background-color: var(--color-primary);
+            color: var(--color-btn-primary-text);
+            padding: var(--space-16) var(--space-24);
+            border-radius: var(--radius-base);
+            box-shadow: var(--shadow-md);
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <line x1="10" y1="9" x2="8" y2="9"/>
+                </svg>
+                VidScript Studio
+            </h1>
+            <p class="subtitle">Generador profesional de scripts para videos de YouTube</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-grid">
+            <div class="card">
+                <h2>📝 Nuevo Script</h2>
+                <form id="scriptForm">
+                    <div class="form-group">
+                        <label for="videoTopic">Tema del Video</label>
+                        <input type="text" id="videoTopic" placeholder="Ej: Consciencia Cuántica y Realidad" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="videoType">Tipo de Video</label>
+                        <select id="videoType" required>
+                            <option value="">Seleccionar tipo</option>
+                            <option value="mystery">Misterio/Paranormal</option>
+                            <option value="consciousness">Consciencia Cuántica</option>
+                            <option value="history">Historia Prohibida</option>
+                            <option value="spiritual">Espiritualidad</option>
+                            <option value="documentary">Documental</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="videoDuration">Duración Objetivo</label>
+                        <select id="videoDuration" required>
+                            <option value="10">10 minutos (Corto)</option>
+                            <option value="20">20 minutos (Medio)</option>
+                            <option value="45" selected>45 minutos (Largo)</option>
+                            <option value="60">60 minutos (Muy Largo)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="targetLanguage">Idioma Principal</label>
+                        <select id="targetLanguage" required>
+                            <option value="es" selected>Español</option>
+                            <option value="en">Inglés</option>
+                            <option value="pt">Portugués</option>
+                            <option value="fr">Francés</option>
+                            <option value="de">Alemán</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="keyPoints">Puntos Clave (uno por línea)</label>
+                        <textarea id="keyPoints" placeholder="- Punto principal 1&#10;- Punto principal 2&#10;- Punto principal 3"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full" id="generateBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                        Generar Script
+                    </button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>📊 Scripts Guardados</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalScripts">0</div>
+                        <div class="stat-label">Total Scripts</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalWords">0</div>
+                        <div class="stat-label">Palabras</div>
+                    </div>
+                </div>
+
+                <div class="script-list" id="scriptList">
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                        <p>No hay scripts guardados aún.<br>Genera tu primer script para comenzar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="output-section" id="outputSection" style="display: none;">
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="script">Script Completo</button>
+                <button class="tab-btn" data-tab="metadata">Metadatos YouTube</button>
+                <button class="tab-btn" data-tab="chapters">Capítulos</button>
+            </div>
+
+            <div id="scriptTab" class="tab-content">
+                <h2>📄 Script Generado</h2>
+                <div class="script-output" id="scriptOutput"></div>
+                <div class="button-group">
+                    <button class="btn btn-primary" id="copyBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                        Copiar Script
+                    </button>
+                    <button class="btn btn-secondary" id="downloadBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        Descargar TXT
+                    </button>
+                    <button class="btn btn-secondary" id="saveBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                            <polyline points="17 21 17 13 7 13 7 21"/>
+                            <polyline points="7 3 7 8 15 8"/>
+                        </svg>
+                        Guardar
+                    </button>
+                </div>
+            </div>
+
+            <div id="metadataTab" class="tab-content" style="display: none;">
+                <h2>🎬 Metadatos para YouTube</h2>
+                <div class="script-output" id="metadataOutput"></div>
+                <div class="button-group">
+                    <button class="btn btn-primary" id="copyMetadataBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                        Copiar Metadatos
+                    </button>
+                </div>
+            </div>
+
+            <div id="chaptersTab" class="tab-content" style="display: none;">
+                <h2>⏱️ Marcas de Tiempo</h2>
+                <div class="script-output" id="chaptersOutput"></div>
+                <div class="button-group">
+                    <button class="btn btn-primary" id="copyChaptersBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                        Copiar Capítulos
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        let scripts = [];
+        let currentScript = null;
+
+        const scriptTemplates = {
+            mystery: {
+                intro: "Bienvenidos a un nuevo misterio que desafía nuestra comprensión de la realidad. Lo que estás a punto de descubrir podría cambiar tu perspectiva para siempre.",
+                structure: ["Introducción al fenómeno", "Historia y orígenes", "Evidencias y testimonios", "Teorías y explicaciones", "Conclusiones inquietantes"]
+            },
+            consciousness: {
+                intro: "La física cuántica nos revela un universo más extraño de lo que jamás imaginamos. Prepárate para explorar los límites de la consciencia y la realidad.",
+                structure: ["Fundamentos cuánticos", "Consciencia y observador", "Experimentos revolucionarios", "Implicaciones filosóficas", "El futuro de nuestra comprensión"]
+            },
+            history: {
+                intro: "La historia oficial no cuenta toda la verdad. Existen capítulos ocultos que revelan un pasado mucho más complejo y fascinante.",
+                structure: ["Contexto histórico", "Descubrimientos arqueológicos", "Evidencias suprimidas", "Conexiones inesperadas", "Reescribiendo la historia"]
+            },
+            spiritual: {
+                intro: "En este viaje exploraremos dimensiones más profundas de la existencia, donde la ciencia y la espiritualidad convergen.",
+                structure: ["Despertar espiritual", "Prácticas ancestrales", "Experiencias transformadoras", "Conexión universal", "Integración y crecimiento"]
+            },
+            documentary: {
+                intro: "Un recorrido profundo y revelador por uno de los temas más fascinantes de nuestro tiempo.",
+                structure: ["Planteamiento", "Desarrollo histórico", "Análisis detallado", "Perspectivas múltiples", "Conclusiones y reflexiones"]
+            }
+        };
+
+        function generateScript(data) {
+            const template = scriptTemplates[data.type];
+            const sectionsPerMinute = 0.15;
+            const totalSections = Math.ceil(data.duration * sectionsPerMinute);
+            const wordsPerMinute = 150;
+            const totalWords = data.duration * wordsPerMinute;
+            const wordsPerSection = Math.floor(totalWords / totalSections);
+
+            let script = `# ${data.topic}\n\n`;
+            script += `## INTRODUCCIÓN\n\n${template.intro}\n\n`;
+            script += `Hoy vamos a sumergirnos en ${data.topic}, un tema que ha capturado la imaginación de millones de personas alrededor del mundo.\n\n`;
+
+            if (data.keyPoints) {
+                const points = data.keyPoints.split('\n').filter(p => p.trim());
+                if (points.length > 0) {
+                    script += `En este video exploraremos:\n`;
+                    points.forEach(point => {
+                        script += `${point}\n`;
+                    });
+                    script += `\n`;
+                }
+            }
+
+            template.structure.forEach((section, index) => {
+                script += `## ${section.toUpperCase()}\n\n`;
+                script += `[SECCIÓN ${index + 1}: Aproximadamente ${Math.floor(wordsPerSection)} palabras]\n\n`;
+                script += `En esta parte del video, profundizaremos en ${section.toLowerCase()}. `;
+                script += `Este aspecto es fundamental para comprender la magnitud de lo que estamos explorando. `;
+                script += `Los investigadores han dedicado años a estudiar este fenómeno, y los resultados son verdaderamente sorprendentes.\n\n`;
+                script += `Las implicaciones de estos descubrimientos van mucho más allá de lo que podríamos haber imaginado inicialmente. `;
+                script += `Cada pieza del rompecabezas nos acerca más a una comprensión completa del tema.\n\n`;
+            });
+
+            script += `## CONCLUSIÓN\n\n`;
+            script += `Hemos recorrido un fascinante viaje a través de ${data.topic}. `;
+            script += `Lo que hemos descubierto hoy nos invita a reflexionar profundamente sobre nuestra comprensión del mundo.\n\n`;
+            script += `Si este video te ha resultado interesante, no olvides darle like y suscribirte al canal para más contenido como este. `;
+            script += `Déjame en los comentarios qué te ha parecido más sorprendente de todo lo que hemos explorado hoy.\n\n`;
+            script += `Nos vemos en el próximo video. ¡Hasta pronto!`;
+
+            return script;
+        }
+
+        function generateMetadata(data) {
+            const titles = {
+                mystery: `${data.topic}: El Misterio que NADIE Puede Explicar 🔮`,
+                consciousness: `${data.topic}: La Ciencia que Desafía la Realidad 🧠`,
+                history: `${data.topic}: La Historia PROHIBIDA que Nos Ocultaron 📜`,
+                spiritual: `${data.topic}: El Despertar que Transformará tu Vida ✨`,
+                documentary: `${data.topic}: Documental Completo y Revelador 🎬`
+            };
+
+            const descriptions = {
+                mystery: "Exploramos uno de los misterios más enigmáticos que desafían nuestra comprensión de la realidad. Evidencias, teorías y testimonios que te dejarán sin palabras.",
+                consciousness: "Un viaje fascinante por la física cuántica y la consciencia. Descubre cómo la ciencia moderna está revolucionando nuestra comprensión de la realidad.",
+                history: "La historia que no te contaron en la escuela. Evidencias arqueológicas y documentos históricos que revelan un pasado muy diferente al oficial.",
+                spiritual: "Explora las dimensiones más profundas de la existencia humana. Prácticas ancestrales, sabiduría milenaria y experiencias transformadoras.",
+                documentary: "Un análisis completo y profundo de uno de los temas más fascinantes de nuestro tiempo. Documentado, investigado y revelador."
+            };
+
+            let metadata = `TÍTULO:\n${titles[data.type]}\n\n`;
+            metadata += `DESCRIPCIÓN:\n${descriptions[data.type]}\n\n`;
+            metadata += `En este video de ${data.duration} minutos, descubriremos:\n`;
+            
+            if (data.keyPoints) {
+                const points = data.keyPoints.split('\n').filter(p => p.trim());
+                points.forEach(point => {
+                    metadata += `${point}\n`;
+                });
+            }
+
+            metadata += `\n📌 TIMESTAMPS en la descripción más abajo\n\n`;
+            metadata += `🔔 SUSCRÍBETE para más contenido sobre misterios, consciencia y conocimiento oculto\n`;
+            metadata += `👍 Dale LIKE si te gustó el video\n`;
+            metadata += `💬 COMENTA tu opinión abajo\n\n`;
+
+            metadata += `TAGS:\n`;
+            const baseTags = data.topic.split(' ').slice(0, 3).join(', ');
+            metadata += `${baseTags}, misterios, consciencia, documental, conocimiento, realidad, ciencia, espiritualidad, historia`;
+
+            return metadata;
+        }
+
+        function generateChapters(data) {
+            const template = scriptTemplates[data.type];
+            const chapterDuration = Math.floor(data.duration / (template.structure.length + 2));
+            
+            let chapters = `MARCAS DE TIEMPO (Copiar en descripción de YouTube):\n\n`;
+            chapters += `0:00 Introducción\n`;
+            
+            let currentTime = chapterDuration * 60;
+            template.structure.forEach(section => {
+                const minutes = Math.floor(currentTime / 60);
+                const seconds = currentTime % 60;
+                chapters += `${minutes}:${seconds.toString().padStart(2, '0')} ${section}\n`;
+                currentTime += chapterDuration * 60;
+            });
+
+            const finalMinutes = Math.floor(currentTime / 60);
+            const finalSeconds = currentTime % 60;
+            chapters += `${finalMinutes}:${finalSeconds.toString().padStart(2, '0')} Conclusión`;
+
+            return chapters;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function saveScript(scriptData) {
+            scripts.push(scriptData);
+            updateScriptList();
+            updateStats();
+            showToast('Script guardado exitosamente');
+        }
+
+        function updateScriptList() {
+            const listContainer = document.getElementById('scriptList');
+            
+            if (scripts.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                        <p>No hay scripts guardados aún.<br>Genera tu primer script para comenzar.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listContainer.innerHTML = scripts.map((script, index) => `
+                <div class="script-item" onclick="loadScript(${index})">
+                    <div class="script-item-title">${script.data.topic}</div>
+                    <div class="script-item-meta">
+                        <span>${script.data.duration} min</span>
+                        <span>${script.data.type}</span>
+                        <span>${new Date(script.timestamp).toLocaleDateString()}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateStats() {
+            document.getElementById('totalScripts').textContent = scripts.length;
+            const totalWords = scripts.reduce((sum, script) => {
+                return sum + script.script.split(/\s+/).length;
+            }, 0);
+            document.getElementById('totalWords').textContent = totalWords.toLocaleString();
+        }
+
+        function loadScript(index) {
+            const scriptData = scripts[index];
+            currentScript = scriptData;
+            
+            document.getElementById('scriptOutput').textContent = scriptData.script;
+            document.getElementById('metadataOutput').textContent = scriptData.metadata;
+            document.getElementById('chaptersOutput').textContent = scriptData.chapters;
+            
+            document.getElementById('outputSection').style.display = 'block';
+            document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.getElementById('scriptForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('generateBtn');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<span class="loading"></span> Generando...';
+            btn.disabled = true;
+
+            const formData = {
+                topic: document.getElementById('videoTopic').value,
+                type: document.getElementById('videoType').value,
+                duration: parseInt(document.getElementById('videoDuration').value),
+                language: document.getElementById('targetLanguage').value,
+                keyPoints: document.getElementById('keyPoints').value
+            };
+
+            setTimeout(() => {
+                const script = generateScript(formData);
+                const metadata = generateMetadata(formData);
+                const chapters = generateChapters(formData);
+
+                currentScript = {
+                    data: formData,
+                    script: script,
+                    metadata: metadata,
+                    chapters: chapters,
+                    timestamp: Date.now()
+                };
+
+                document.getElementById('scriptOutput').textContent = script;
+                document.getElementById('metadataOutput').textContent = metadata;
+                document.getElementById('chaptersOutput').textContent = chapters;
+                
+                document.getElementById('outputSection').style.display = 'block';
+                document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth' });
+
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+                showToast('Script generado exitosamente');
+            }, 1500);
+        });
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.style.display = 'none';
+                });
+
+                const tabName = this.dataset.tab;
+                document.getElementById(tabName + 'Tab').style.display = 'block';
+            });
+        });
+
+        document.getElementById('copyBtn').addEventListener('click', function() {
+            const text = document.getElementById('scriptOutput').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Script copiado al portapapeles');
+            });
+        });
+
+        document.getElementById('copyMetadataBtn').addEventListener('click', function() {
+            const text = document.getElementById('metadataOutput').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Metadatos copiados al portapapeles');
+            });
+        });
+
+        document.getElementById('copyChaptersBtn').addEventListener('click', function() {
+            const text = document.getElementById('chaptersOutput').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Capítulos copiados al portapapeles');
+            });
+        });
+
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            if (!currentScript) return;
+            
+            const content = `${currentScript.script}\n\n---\n\n${currentScript.metadata}\n\n---\n\n${currentScript.chapters}`;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `script-${currentScript.data.topic.replace(/\s+/g, '-').toLowerCase()}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Script descargado');
+        });
+
+        document.getElementById('saveBtn').addEventListener('click', function() {
+            if (!currentScript) return;
+            
+            const exists = scripts.some(s => s.timestamp === currentScript.timestamp);
+            if (!exists) {
+                saveScript(currentScript);
+            } else {
+                showToast('Este script ya está guardado');
+            }
+        });
+
+        window.loadScript = loadScript;
+    </script>
+</body>
+</html>
+
